@@ -1,0 +1,54 @@
+TransAsia homepage: 3 PHP snippets
+
+  ta-home.php         -> homepage section shortcodes (required)
+  ta-make-logos.php   -> brand logos for the makes (optional, data only, ~230 KB)
+  ta-header.php       -> UPDATED header: adds a car search (magnifier icon) to [ta_header]
+                         (same file is also updated in the header-footer folder)
+
+Everything reads the cars stored by the Goo-net Importer, so makes, models, body types,
+counts and newest cars update by themselves as the importer runs. Nothing is hardcoded.
+
+1) Add / update the snippets (Code Snippets plugin: Snippets > Add New > PHP > "Run snippet everywhere")
+   - Paste ta-home.php as a new snippet, Save & Activate.
+   - Paste ta-make-logos.php as a new snippet, Save & Activate.
+   - Open your existing header snippet and replace its code with the new ta-header.php.
+   (Leave out the first "<?php" line if the editor already shows one.)
+
+2) Build the Home page in Elementor
+   Easiest: one Shortcode widget with   [ta_home]   (hero, makes, body types/models, recent cars, testimonials)
+     in a Full Width section with 0 padding.
+   Or one section per shortcode so you can add your own sections between them:
+     [ta_hero]            hero banner + search card (make -> model, body type, max price, year, keyword)
+     [ta_popular_makes]   make logos ranked by cars in stock + A-Z list of all makes   count="12"
+     [ta_body_types]      body type tiles with counts                                    count="8"
+                          (while the importer has no body types saved, it shows "Most popular models")
+     [ta_popular_models]  most popular models across all makes, with make logo           count="12"
+     [ta_recent_cars]     recently added cars + tabs for the top makes                   count="8" tabs="4"
+     [ta_testimonials]    "What our clients say": quote slider + review list + average rating
+                          Entries live in ta_home_config() > 'testimonials'. They are SAMPLES now, and
+                          while 'testimonials_sample' => true only logged-in admins see the section.
+                          Put in real reviews, then set it to false to show it to visitors.
+     [ta_cta]             "Can't find the car?" strip (optional; the footer already has one)
+     [ta_car_search]      the search card alone (e.g. on the Stocks page)
+   Set each section to Full Width, 0 padding (the shortcodes have their own spacing).
+
+3) Settings: edit ta_home_config() at the top of ta-home.php
+   hero texts / optional hero background photo, price steps, how many makes/cars/tabs,
+   phone, WhatsApp, logo_overrides (your own image for any make).
+   Header search: 'search', 'search_placeholder', 'search_makes' in ta_header_config().
+
+Where links go
+   Searches, make tiles and body tiles open the vehicle stock list (/cars/) with filters,
+   e.g. /cars/?make=toyota   /cars/?make=toyota&model=prius   /cars/?body=suv   /cars/?q=hiace
+   If your "Stocks" menu item points to a different Elementor page, filters only work on /cars/.
+
+Make logos
+   Bundled inside ta-make-logos.php (no outside requests): 60 common makes, from
+   car-brand-logos (MIT) and Simple Icons (CC0). Makes without a logo (e.g. Hino) show a
+   navy initials badge. To use your own image: upload it to Media and add it to
+   'logo_overrides' => array( 'hino' => 'https://.../hino.png' ) using the make's slug
+   (Vehicles > Makes).
+
+Caching
+   Counts are cached for 30 minutes and the cache is cleared every time the importer saves
+   or deletes a car, so the page stays fast and current.

@@ -1,0 +1,43 @@
+TransAsia Contact Us page: 1 PHP snippet
+
+  ta-contact.php  ->  [ta_contact] shortcode (whole Contact Us page body)
+
+1) Add the snippet (Code Snippets plugin: Snippets > Add New > PHP > "Run snippet everywhere")
+   Paste ta-contact.php, Save & Activate. (Leave out the first "<?php" line if the editor already shows one.)
+   It works on its own and does not need the other TransAsia snippets.
+   Remove/disable any old contact form on the page (Elementor form, Contact Form 7 etc.).
+
+2) Build the page in Elementor
+   Open Contact Us > Edit with Elementor, delete the old sections, add a Full Width section with
+   0 padding, drop in a Shortcode widget with:   [ta_contact]
+   Header and footer come from your global [ta_header] / [ta_footer].
+
+3) Make sure email arrives (IMPORTANT)
+   The form sends with WordPress wp_mail(). Many hosts do not deliver PHP mail reliably (or it lands in spam).
+   Install an SMTP plugin (e.g. "WP Mail SMTP" or "FluentSMTP"), connect it to your mailbox
+   (Google Workspace / Microsoft 365 / your host's SMTP), and send its test email.
+   Then send one real test message through the Contact Us form.
+   Messages go to support@transasiaautos.com; "Reply" in your mail app answers the visitor directly.
+
+4) What is on the page
+   Hero "Write to us / Get in touch" + breadcrumb.
+   Form: first name*, last name, email*, phone/WhatsApp, subject, message*, privacy consent* (links to
+   /privacy-policy/ or the page set in Settings > Privacy), Send button. Sends without page reload and shows
+   a green success or red error message; also works with JavaScript off.
+   Right column: newest stock car photo + contact card (email, phone, address, WhatsApp and Call buttons).
+   Google Map of the office with "Get directions" (no API key needed).
+
+5) Spam protection (built in, no plugin needed)
+   Security token (refreshed on submit, so page caching is fine), hidden honeypot field, "sent too fast" check,
+   max 5 messages per visitor per hour ('rate_limit'), all fields cleaned and length-limited.
+
+6) Pre-filling the subject
+   Link to the contact page with  ?car=<vehicle ID or slug>  -> "Enquiry about <car title> (ID 123)"
+   or  ?subject=Your+text . Example: /contact/?car=1234
+
+7) Settings: edit ta_contact_config() at the top of ta-contact.php
+   All texts, placeholders, consent text, 'mail_to' (comma-separate for several addresses), 'mail_prefix',
+   'rate_limit', phone/email/WhatsApp/address.
+   'photo' => 'https://.../image.jpg' uses a fixed photo instead of the newest car. 'photo_caption' => '' hides the caption.
+   'map_embed' => paste the src URL from Google Maps > Share > Embed a map for an exact pin.
+   'map_title' => '' hides the map section. 'whatsapp' => '' hides the WhatsApp button.

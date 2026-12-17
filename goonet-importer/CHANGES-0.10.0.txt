@@ -1,0 +1,21 @@
+Goo-net Importer 0.10.0: speed (2026-12-05)
+===========================================
+Includes everything in 0.9.0 (per-make rotation). Install this zip instead of 0.9.0.
+
+WHAT CHANGED
+- Faster duplicate check. Before saving a car the importer checks whether that Goo-net listing is
+  already on the site. It used to search the whole post-meta table (which grows by ~25 rows per car)
+  for every car on every list page. Now it uses a small indexed table (wp_tgi_listings), filled
+  automatically from the cars you already have when you update. Cars stay unique.
+- Fewer image files. Car photos now get only the 4 sizes the site uses (thumbnail, medium,
+  medium_large, large) instead of every size the theme and plugins register. Less CPU while
+  importing and much less disk. Photos already downloaded are not changed.
+- Shorter worker batches: at most 100 seconds (was 240), so the importer does not hold a PHP
+  process that visitors need for long.
+- Stock-list filters (make, model, body, fuel, transmission, steering), the header make menu and the
+  footer "Vehicle types" are cached for 15 minutes instead of counted on every page view.
+  New cars still show straight away; only the counts next to the filters can lag up to 15 minutes.
+
+HOW TO UPDATE (keeps all imported cars)
+1. Plugins > Add New > Upload Plugin > transasia-goonet-importer.zip > "Replace current with uploaded".
+2. Status & logs should show "Speed-up: listing lookup table filled for N cars."

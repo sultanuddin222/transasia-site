@@ -1,0 +1,24 @@
+.tawo .tawo-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+.tawo .tawo-card { background: #fff; border: 1px solid #dcdcde; border-radius: 6px; padding: 4px 20px 16px; margin: 16px 0 0; }
+.tawo .tawo-card h2 { margin: 16px 0 12px; }
+.tawo .tawo-state { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+.tawo .tawo-state.is-paused { color: #996800; }
+.tawo .tawo-state.is-done { color: #00712e; }
+.tawo .tawo-bar { height: 14px; background: #f0f0f1; border-radius: 7px; overflow: hidden; }
+.tawo .tawo-bar span { display: block; height: 100%; background: linear-gradient(90deg, #2271b1, #3a9be0); transition: width .4s; }
+.tawo .tawo-counts { color: #50575e; }
+.tawo .tawo-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+.tawo .tawo-stats div { background: #f6f7f7; border-radius: 6px; padding: 10px 12px; }
+.tawo .tawo-stats strong { display: block; font-size: 20px; line-height: 1.3; }
+.tawo .tawo-stats span { color: #646970; font-size: 12px; }
+.tawo .tawo-buttons .button { margin: 0 6px 6px 0; }
+.tawo .tawo-check th { text-align: left; padding: 4px 16px 4px 0; font-weight: 600; vertical-align: top; }
+.tawo .tawo-check td { padding: 4px 0; }
+.tawo .tawo-ok { color: #00712e; font-weight: 600; }
+.tawo .tawo-bad { color: #b32d2e; font-weight: 600; }
+.tawo .tawo-pre { background: #f6f7f7; padding: 10px; overflow: auto; font-size: 12px; }
+.tawo #tawo-log ul { margin: 0; max-height: 260px; overflow: auto; font-size: 12px; }
+@media (max-width: 960px) {
+	.tawo .tawo-grid { grid-template-columns: 1fr; }
+	.tawo .tawo-stats { grid-template-columns: repeat(2, 1fr); }
+}

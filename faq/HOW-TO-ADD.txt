@@ -1,0 +1,39 @@
+TransAsia FAQs page: 1 PHP snippet
+
+  ta-faq.php  ->  [ta_faq] shortcode (whole FAQs page body, 25 questions in 5 topics)
+
+1) Add the snippet (Code Snippets plugin: Snippets > Add New > PHP > "Run snippet everywhere")
+   Paste ta-faq.php, Save & Activate. (Leave out the first "<?php" line if the editor already shows one.)
+   It works on its own and does not need the other TransAsia snippets.
+
+2) Build the page in Elementor
+   Open FAQs > Edit with Elementor, delete the old sections, add a Full Width section with
+   0 padding, drop in a Shortcode widget with:   [ta_faq]
+   Header and footer come from your global [ta_header] / [ta_footer], so nothing else is needed.
+
+   Extra: [ta_faq category="payment"] shows only the Payment questions (no hero), for example at
+   the bottom of the Banking Details page. Keys: buying, payment, shipping, documents, about.
+
+3) What is on the page
+   Navy hero "Help / Frequently asked questions" with breadcrumb and a live search box.
+   Topic chips (All, Buying a vehicle, Payment, Shipping & delivery, Documents & import, About us).
+   Accordion: click, Enter or Space opens a question; Arrow Up/Down, Home, End move between
+   questions. Each question has its own link, e.g. /faqs/#do-i-need-to-pay-a-deposit opens it.
+   Search filters across all topics, highlights the words and opens the first matches.
+   Right column: "Still have questions?" card (phone, email, Contact us, WhatsApp) + Useful pages.
+   Google FAQPage schema (JSON-LD) is built from the same questions automatically.
+
+4) Editing the questions: ta_faq_config() at the top of ta-faq.php
+   'categories' holds the topics and their questions ('q') and answers ('a').
+   In answers: blank line = new paragraph, lines starting with "- " = bullet list,
+   {stock} {bank} {contact} {terms} {privacy} {refund} = links to your pages,
+   {phone} {email} {whatsapp} = your contact links.
+   'schema' => false turns off the FAQ schema (do this if Rank Math / Yoast already adds FAQ schema here).
+   'search' => false hides the search box. 'whatsapp' => '' hides the WhatsApp button.
+   'urls': leave '' to find pages by slug (/cars/, banking-details, contact, terms-and-conditions,
+   privacy-policy, refund-policy) or paste a full URL.
+
+IMPORTANT: the answers are a DRAFT written from your Terms & Conditions, Bank Details and About text.
+Please read every answer before going live. Nothing was invented about prices, deposit amounts,
+transit times, warranty or inspections; those answers are general and say "contact us".
+Note: /refund-policy/ is linked but that page is not built yet.

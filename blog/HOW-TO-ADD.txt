@@ -1,0 +1,74 @@
+TransAsia Blog: 1 PHP snippet, 2 Elementor templates
+
+  ta-blog.php  ->  [ta_blog_archive]  blog list (blog page, categories, tags, search, author, date archives)
+               ->  [ta_blog_single]   single blog post
+               ->  [ta_blog_latest]   optional "Latest from our blog" row (e.g. homepage): [ta_blog_latest count="3"]
+
+Everything is filled automatically from normal WordPress Posts (title, content, excerpt, categories,
+tags, featured image). There are no fake posts in the snippet.
+
+1) Add the snippet
+   Code Snippets plugin: Snippets > Add New > PHP > "Run snippet everywhere".
+   Paste ta-blog.php, Save & Activate. (Leave out the first "<?php" line if the editor already shows one.)
+   It works on its own and does not need the other TransAsia snippets.
+
+2) Tell WordPress which page is the blog
+   Settings > Reading > "Your homepage displays: A static page"
+   Homepage = Home, Posts page = Blogs. Also set "Blog pages show at most" (e.g. 10:
+   page 1 shows 1 large "Latest article" card + 9 cards, a nice 3-column grid).
+   Settings > Permalinks: "Post name" is recommended.
+
+3) Elementor archive template (blog list)
+   Templates > Theme Builder > Archive > Add New, name it "Blog Archive".
+   Add a Full Width section with 0 padding, drop in a Shortcode widget with:   [ta_blog_archive]
+   Publish > Display Conditions: "All Archives" (or: Posts Archive + Search Results).
+   It uses WordPress's own list for each page, so the Blogs page, categories (/category/...),
+   tags, search results and page 2, 3 ... all work automatically.
+   Note: if you also have a Stocks/vehicle archive template, keep that one on the vehicle archive
+   (it is more specific, so Elementor uses it there).
+
+4) Elementor single post template
+   Templates > Theme Builder > Single Post > Add New, name it "Blog Post".
+   Full Width section, 0 padding, Shortcode widget with:   [ta_blog_single]
+   Do NOT add Elementor's Post Title / Post Content / Featured Image widgets: the shortcode shows them.
+   Display Conditions: Posts > All.
+   In the Elementor editor the preview shows your newest post.
+
+   Header and footer come from your global [ta_header] / [ta_footer].
+
+5) What is on the pages
+   Blog list: navy hero with breadcrumb and article search, category chips with post counts (scroll
+   sideways on phones), large "Latest article" card on page 1, 3-column card grid (image, category,
+   date, read time, excerpt), page numbers. Category/tag/search pages get their own hero title
+   (category description is used as the hero text if you fill it in under Posts > Categories).
+   "No results" message when a search finds nothing.
+   Single post: hero with breadcrumb, category, title, date / "Updated" date / read time,
+   large featured image, styled article text (headings, lists, quotes, tables, images, captions,
+   videos), "In this article" contents list made from your H2/H3 headings (sticky on desktop,
+   fold-out box on phones), "Looking for your next car?" card with Browse stock + WhatsApp,
+   share row (WhatsApp, email, copy link), tags, previous/next article, 3 related articles
+   (same category), red reading-progress bar at the top.
+   Posts without a featured image get a navy Trans Asia placeholder.
+
+6) Writing posts so they look best
+   - Always set a Featured Image (landscape, at least 1600 x 1000 px).
+   - Use Heading 2 for main sections and Heading 3 for sub-sections (they build the contents list).
+   - Put one main category on each post ("Uncategorized" is hidden). With Yoast, the "Primary"
+     category is the one shown on cards.
+   - The Excerpt box (optional) controls the card text; otherwise the first words of the post are used.
+
+7) Settings: edit ta_blog_config() at the top of ta-blog.php
+   Hero texts, button labels, 'featured' (big first card on/off), 'toc', 'share', 'show_author',
+   'related_count', CTA texts, 'whatsapp', 'bottom_cta' (extra CTA band under related posts; off
+   because the footer already has one), 'fallback_image' (your own image for posts without one),
+   'blog_url' / 'stock_url' / 'contact_url' if the automatic links are wrong.
+
+8) No Elementor Pro (no Theme Builder)?
+   Set 'takeover_single' => true and 'takeover_archive' => true in the settings. The snippet then
+   shows blog posts and blog lists itself between your normal header and footer; skip steps 3 and 4.
+   Or, for the list only, put [ta_blog_archive] on any normal page (it then filters with ?bcat= / ?bq=
+   and pages with ?pg=). Options: [ta_blog_archive per_page="9" category="shipping-guides" hero="0" featured="0"]
+
+9) Caching
+   After activating, clear your cache plugin / Elementor cache (Elementor > Tools > Regenerate CSS & Data)
+   so the new templates show.

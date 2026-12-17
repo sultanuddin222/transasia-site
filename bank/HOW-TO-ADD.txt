@@ -1,0 +1,30 @@
+TransAsia Banking Details page: 1 PHP snippet
+
+  ta-bank.php  ->  [ta_bank] shortcode (whole Banking Details page body)
+
+1) Add the snippet (Code Snippets plugin: Snippets > Add New > PHP > "Run snippet everywhere")
+   Paste ta-bank.php, Save & Activate. (Leave out the first "<?php" line if the editor already shows one.)
+   It works on its own and does not need the other TransAsia snippets.
+
+2) Build the page in Elementor
+   Open Banking Details > Edit with Elementor, delete the old sections, add a Full Width section with
+   0 padding, drop in a Shortcode widget with:   [ta_bank]
+   Header and footer come from your global [ta_header] / [ta_footer], so nothing else is needed.
+
+3) What is on the page
+   Hero "Banking Details / Secure International Payments" + breadcrumb
+   Navy "Wire transfer details" card: Beneficiary information (name, registered address) and
+   Bank information (bank name, branch address, account number, SWIFT, bank code, branch code).
+   Every field has its own copy button, plus "Copy all" (copies every field as plain text).
+   Red reminder to include the vehicle invoice / reference number.
+   Right column: International payment instructions (your 3 points as numbered steps),
+   "Check before you pay" note, and "Need help with a payment?" card (phone, email,
+   Contact us and WhatsApp buttons).
+
+4) Settings: edit ta_bank_config() at the top of ta-bank.php
+   All texts, the bank fields ('groups'), steps, phone/email/WhatsApp.
+   Add, remove or reorder rows in 'groups'. 'half' => true puts two short fields side by side.
+   'verify_title' => '' hides the "Check before you pay" box. 'whatsapp' => '' hides that button.
+   'contact_url' => '' finds the page with slug contact (or contact-us).
+
+If a browser blocks copying, the field's text is selected instead so the visitor can press Ctrl+C.

@@ -1,0 +1,17 @@
+Goo-net Importer 0.12.0: 6 photos per car (2026-12-05)
+=====================================================
+Includes 0.9.0 (per-make rotation), 0.10.0 (speed) and 0.11.0 (keeps going when the queue is empty).
+
+- "Photos per car" is now 6 (setting under Settings > Schedule; was 15). Updating sets it to 6 once;
+  you can change it afterwards.
+- Applies to cars imported from now on. Cars that already have more photos keep all of them:
+  re-checks and "Fill missing photos" never delete photos because of the limit. A photo is removed
+  only when Goo-net no longer shows it for that car (as before).
+- "Fill missing photos" only fills up to 6 per car.
+
+HOW TO UPDATE
+Plugins > Add New > Upload Plugin > transasia-goonet-importer.zip > "Replace current with uploaded",
+then Status & logs > "Run now (all targets)".
+
+0.12.1 (same day)
+- "Photos per car" is now a dropdown: 1 to 30, or "No limit". Default 6.

@@ -1,0 +1,42 @@
+TransAsia legal pages: 1 PHP snippet for both pages
+
+  ta-legal.php  ->  [ta_terms]    Terms and Conditions page body
+                    [ta_privacy]  Privacy Policy page body
+
+One shared layout, two content blocks, so the look stays identical and you only paste one snippet.
+
+1) Add the snippet (Code Snippets plugin: Snippets > Add New > PHP > "Run snippet everywhere")
+   Paste ta-legal.php, Save & Activate. (Leave out the first "<?php" line if the editor already shows one.)
+   It works on its own and does not need the other TransAsia snippets.
+
+2) Build the pages in Elementor
+   Terms and Conditions page (slug terms-and-conditions) > Edit with Elementor, delete the old sections,
+   add a Full Width section with 0 padding, drop in a Shortcode widget with:   [ta_terms]
+   Privacy Policy page (slug privacy-policy): same, with:   [ta_privacy]
+   Header and footer come from your global [ta_header] / [ta_footer].
+
+3) What is on each page
+   Navy hero: breadcrumb, "Legal", title, "Last Updated: August 12, 2026".
+   Left (desktop): sticky "On this page" numbered contents list; the section you are reading is highlighted.
+   Below it a navy "Questions about ...?" card with phone, email and a Contact us button.
+   Right: intro, then the numbered sections with your text unchanged. Bullet lists keep their items.
+   Section 28 (Terms) and 14 (Privacy) show the company / address / email block.
+   Terms: "Refund Policy" links to /refund-policy/ and "Privacy Policy" links to /privacy-policy/.
+   Email addresses become mailto links. A back-to-top button appears after scrolling.
+   Mobile: the contents list becomes a sticky "On this page" dropdown showing the current section;
+   the contact card moves to the end of the page.
+
+4) Editing the text: ta_legal_config() at the top of ta-legal.php, 'pages' > 'terms' / 'privacy' > 'body'
+   One item per line:
+     8. Deposits and Payments   -> numbered section heading (the id becomes #deposits-and-payments)
+     * Shipping charges         -> bullet (lines in a row form one list)
+     [contact]                  -> company name, address and email block
+     any other line             -> paragraph. Lines before section 1 are the introduction.
+   The contents list is built from the headings, so adding or renaming a section needs nothing else.
+   'updated' is the "Last Updated" line. 'links' sets which words become links.
+   'privacy_url' / 'refund_url' / 'contact_url' => '' finds the page by slug; put a full URL to override.
+
+5) Sticky offsets
+   'sticky_top' (desktop, default 120) and 'sticky_top_mobile' (default 84) leave room for your sticky header.
+   If the contents list hides under the header, raise these numbers.
+   If the list does not stick at all, the Elementor section or a parent has "Overflow: hidden": set it to Default.

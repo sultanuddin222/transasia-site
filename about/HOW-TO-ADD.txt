@@ -1,0 +1,34 @@
+TransAsia About Us page: 1 PHP snippet
+
+  ta-about.php  ->  [ta_about] shortcode (whole About Us page body)
+
+1) Add the snippet (Code Snippets plugin: Snippets > Add New > PHP > "Run snippet everywhere")
+   Paste ta-about.php, Save & Activate. (Leave out the first "<?php" line if the editor already shows one.)
+   It does not need the homepage snippet; it only needs the Goo-net Importer for the live numbers.
+
+2) Build the page in Elementor
+   Open About Us > Edit with Elementor, delete the old sections, add a Full Width section with
+   0 padding, drop in a Shortcode widget with:   [ta_about]
+   Header and footer come from your global [ta_header] / [ta_footer], so nothing else is needed.
+   Options:  [ta_about testimonials="no"]   leaves the reviews out
+             [ta_about_testimonials]         the reviews slider on its own (any page)
+
+3) What is on the page (top to bottom)
+   Hero "Trusted source for quality Japanese used vehicles" + breadcrumb
+   About us (TransAsia Autos Pte. Ltd.) with a photo and a live "vehicles in stock" badge
+   Live numbers: vehicles in stock, added in the last 7 days, makes, models (any number at 0 is hidden)
+   Our business (6 cards), Our global vision (Asia, Africa, the Caribbean, emerging markets)
+   Find the perfect Japanese vehicle (What we do / Why choose us) + "View all N vehicles" button
+   Why choose TransAsia Autos (5 numbered cards), Our commitment, Get in touch with office,
+   phone, email, "Send an inquiry" (contact page) and WhatsApp buttons
+   Testimonials: Michael Anderson (Kenya) and Peter Bowman (Edison, New Castle)
+
+4) Settings: edit ta_about_config() at the top of ta-about.php
+   All texts, business/why-choose items, markets, contact details, testimonials.
+   'about_image'  => '' uses the photo of the newest car in stock. Put an image URL from
+                     Media to use your own photo instead (recommended: office or team photo).
+   'rating'       => 0 on testimonials = no stars (the old page had no ratings). Set 1-5 to show stars.
+   'contact_url'  => '' finds the page with slug contact (or contact-us).
+
+Numbers are cached for 30 minutes and refreshed whenever the importer saves or deletes a car.
+The preview images use sample numbers (1,248 cars etc.) and no photo; on the site they are live.

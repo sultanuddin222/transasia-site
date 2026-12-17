@@ -1,0 +1,31 @@
+TransAsia header and footer: two separate PHP snippets
+
+  ta-header.php  -> registers [ta_header]
+  ta-footer.php  -> registers [ta_footer]
+
+Each file is self-contained (its own CSS and JS inside) and has a SETTINGS block at the top.
+
+1) Add the snippets
+   Code Snippets plugin: Snippets > Add New > PHP snippet > paste one file > "Run snippet everywhere" > Save & Activate.
+   (Leave out the first "<?php" line if the editor already shows one.) Repeat for the second file.
+   Or paste both at the end of your child theme's functions.php.
+
+2) Create the menus in Appearance > Menus (names must match the settings):
+   Header: "Main Menu"           (set in ta_header_config, 'menu')
+   Footer: "Footer Quick Links"  (set in ta_footer_config, 'menu')
+           "Footer Legal"        (set in ta_footer_config, 'legal_menu')
+   Until a menu exists, the page slugs in 'fallback' are used:
+   about-us, cars, banking-details, faqs, blogs, contact, terms-and-conditions, privacy-policy.
+
+3) Put them in Elementor
+   Elementor Pro: Templates > Theme Builder > Header > Shortcode widget > [ta_header]  (condition: Entire Site)
+                  Templates > Theme Builder > Footer > Shortcode widget > [ta_footer]  (condition: Entire Site)
+   Set the section to Full Width with 0 padding.
+   In PHP: echo do_shortcode('[ta_header]');
+
+Shortcode options
+   [ta_header menu="Main Menu" sticky="yes" topbar="yes" cta="Browse Stock"]
+   [ta_footer menu="Footer Quick Links" legal_menu="Footer Legal" cta="no"]
+
+Note: while the header snippet is active it switches off the Goo-net Importer's built-in
+header/footer ('disable_tgi' => true), so there is only one.

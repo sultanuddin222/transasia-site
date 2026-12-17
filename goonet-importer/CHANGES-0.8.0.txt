@@ -1,0 +1,52 @@
+Goo-net Importer 0.8.0 + snippet /dev clean-up (2026-12-03)
+===========================================================
+
+HOW TO UPDATE (keeps all imported cars)
+1. Plugins > Add New > Upload Plugin > transasia-goonet-importer.zip > "Replace current with uploaded".
+   Do NOT deactivate/delete first. Cars, photos, queue and settings are kept.
+2. Open Vehicles > Goo-net Importer once. The plugin clears old locks, rebuilds its cron jobs and
+   refreshes the stock list address by itself.
+3. Status & logs > "Reset queue and locks", then check the "Worker" line a few minutes later.
+4. Settings > Permalinks > Save once (belt and braces).
+
+WHAT CHANGED IN THE PLUGIN (0.7.0 -> 0.8.0)
+- New includes/class-tgi-health.php:
+  * Worker lock is now a timestamp, released automatically after 6 minutes if a batch died half-way
+    (was a 4-minute transient that could stay stuck with some object caches).
+  * Heartbeat: "Worker last ran X ago: <result>" on Settings and Status & logs, with the reason when
+    a batch did nothing (paused, another batch running, nothing due until HH:MM, queue empty,
+    WordPress cron not running). Skips are also written to the log (max every 30 min).
+  * "Reset queue and locks" button: clears locks, pause and strike counter, runs all waiting jobs now,
+    retries failed jobs, rebuilds cron events, processes one batch. Cars untouched.
+  * After an update or a change of site address: clears locks, rebuilds cron events, flushes
+    rewrite rules, fixes old /dev links in the importer's own settings (e.g. Logo URL).
+  * "Fix old /dev links in settings" button.
+  * 301 redirects for old addresses that now 404: /dev/... -> same path at the root, /stock/... -> /cars/.
+- Cron: a 5-minute worker event stuck more than an hour in the past is re-created.
+- Status & logs: new rows for Worker, Next worker batch (flags "overdue"), Server cron URL, Stock list link;
+  queue table now shows the "Start page" job (this was the hidden "1 waiting" item).
+- Stock list moved from /stock/ to /cars/ (new setting "Stock list address", default cars).
+- Built-in footer links now use real pages: banking-details (not bank-details), contact, about-us,
+  faqs/faq, terms-and-conditions; "How it works" (no such page) replaced by "Blogs".
+- readme: cron URL is now https://transasiaautos.com/wp-cron.php, /stock/ -> /cars/, site-move notes
+  and a WP-CLI search-replace recipe.
+
+WHAT CHANGED IN THE SNIPPETS (replace the whole snippet on the site)
+- header-footer/ta-header.php and homepage/ta-header.php (same file):
+  logo now wp_get_upload_dir() + /2026/12/small-logo.png (no /dev); fallback menu uses cars,
+  banking-details, contact; slug lookup tries real slug then old names; search fallback /cars/.
+- header-footer/ta-footer.php: logo now upload dir + /2026/12/logo.jpg; same fallback/slug fixes;
+  CTA and "Send an enquiry" go to Stocks (/cars/) and /contact/.
+- homepage/ta-home.php: stock fallback /cars/; contact = contact (then contact-us); example comment URL.
+- about/ta-about.php: stock fallback /cars/; contact = contact (then contact-us).
+- bank/ta-bank.php: contact = contact (then contact-us).
+- blog/ta-blog.php: stock fallback /cars/; contact = contact (then contact-us).
+- faq/ta-faq.php: {stock} uses the vehicle archive (/cars/); contact = contact first.
+- legal/ta-legal.php: contact = contact first.
+- contact/ta-contact.php: no change needed.
+- HOW-TO-ADD.txt notes updated to the real slugs.
+
+STILL TO DO ON THE SITE (outside these files)
+- Links typed into pages/Elementor/menus: Elementor > Tools > Replace URL
+  (https://transasiaautos.com/dev -> https://transasiaautos.com), then Regenerate CSS & Data.
+- Any menu item pointing to /stock/ -> /cars/ (old links also redirect).

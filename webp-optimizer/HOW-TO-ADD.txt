@@ -1,0 +1,46 @@
+TRANS ASIA WEBP OPTIMIZER 1.0.0 - HOW TO INSTALL AND USE
+========================================================
+
+What it does
+- Makes a WebP copy of every JPEG/PNG in the Media Library (full size + all resized copies).
+  Car photos usually get about 60-75% smaller.
+- New uploads and new Goo-net importer photos are converted automatically within about a minute.
+  The importer plugin does not need any change.
+- Your original JPEG/PNG files, image links, posts and ACF fields are NOT changed. If you remove the
+  plugin, the site simply goes back to the original images.
+
+1. Install
+   Plugins > Add New > Upload Plugin > choose ta-webp-optimizer.zip > Install > Activate.
+
+2. Check the server
+   Media > WebP Optimizer. The "Server check" box must say "GD can create WebP" or
+   "Imagick can create WebP". If it shows a red message, ask your host to enable WebP in PHP GD or
+   Imagick (cPanel: Select PHP Version > Extensions).
+
+3. Start
+   Press "Start optimizing". Leave the page open for faster work, or close it: it keeps going in
+   the background (20 seconds of work per minute, so the site stays fast).
+   Use Pause / Resume any time. Progress is saved after every image.
+
+4. Test
+   After some images are done, press "Test that visitors get WebP".
+   - "Working" = done.
+   - "The server sent image/jpeg" = the .htaccess rule is not active on this host. Change
+     "Serve WebP by" to "Rewrite image links in the page HTML" and Save.
+   - If the site uses Cloudflare, choose "Rewrite image links in the page HTML".
+   - If you use a page-cache plugin (LiteSpeed Cache, WP Rocket...), clear its cache once.
+     If LiteSpeed Cache has its own "WebP replacement" option turned on, turn one of the two off.
+
+Settings
+- Quality: 80 (default). After changing it, press "Re-convert all" to redo old images.
+- Also compress the original JPEG/PNG files: off by default. Turn on only if WebP is not available
+  or you need disk space. A backup is kept in wp-content/uploads/tawo-backup unless you untick it.
+- Tools: "Delete backups" frees space, "Restore originals" puts the backups back,
+  "Remove all WebP files" undoes everything.
+- Original files are never deleted, because old browsers and every stored link use them.
+
+Very large libraries (hundreds of thousands of photos)
+- If you have SSH: wp ta-webp run --minutes=60   (status: wp ta-webp status)
+- If WP-Cron is turned off in wp-config.php, set a real cron job in cPanel to call
+  https://transasiaautos.com/wp-cron.php every minute.
+- Disk: WebP copies add about 25-35% of the current uploads size on disk.

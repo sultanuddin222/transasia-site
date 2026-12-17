@@ -1,0 +1,37 @@
+Goo-net Importer 0.9.0: imports rotate across makes (2026-12-05)
+================================================================
+
+WHAT IT DOES NOW
+- New cars are imported for one make at a time. When that make has 100 cars, the importer moves to
+  the next make (the one with the fewest cars first, then A to Z).
+- When every make has had its 100, it goes round again: each make gets the next 100 (200, 300, ...),
+  starting again from the first make. Makes that have no more stock on Goo-net drop out of the round.
+- Cars you already have count. Your 1000+ cars of one make stay; that make simply waits until the
+  other makes catch up, then continues.
+- No car is imported twice: each Goo-net listing id is saved once and later visits only update it.
+- Photos, the start page and re-checks/price updates of cars you already have are never held back.
+- Jobs for a make that has had its turn stay in the queue (nothing is deleted) and run on its next turn.
+- To import every make, leave "Makes and models" empty (the default).
+
+NEW SETTINGS (Vehicles > Goo-net Importer > Settings > Schedule)
+- Cars per make per round: default 100.
+- Most cars per make: default 0 = no limit (keep going round). If set, a make stops at that number.
+  Cars above it are kept, never deleted.
+
+STATUS & LOGS
+- New "Cars per make" table: cars imported, jobs queued and state (Importing now / Waiting its turn /
+  Done for this round / Retrying later / Reached the maximum).
+- The log says "Now importing NISSAN: 0 of 100 cars this round" each time the make changes.
+- "Scheduled run skipped" now only counts jobs that can run, so held jobs for the big make do not
+  block new scrape runs.
+
+TECHNICAL
+- New includes/class-tgi-rotation.php. Queue table gets a "make" column (DB version 2); jobs already
+  waiting are tagged with their make automatically on update.
+- Per-make counts come from the top-level Make terms, so cars imported before 0.9.0 count.
+
+HOW TO UPDATE (keeps all imported cars)
+1. Plugins > Add New > Upload Plugin > transasia-goonet-importer.zip > "Replace current with uploaded".
+   Do NOT deactivate/delete first.
+2. Open Vehicles > Goo-net Importer > Status & logs and check the "Cars per make" table.
+3. Optional: "Start scraping now" so every make is queued straight away.

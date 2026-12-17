@@ -1,0 +1,21 @@
+Goo-net Importer 0.13.0: every make on Goo-net (2026-12-05)
+==========================================================
+Includes 0.9.0 to 0.12.1.
+
+WHY ONLY 15 MAKES SHOWED
+- The importer read the make list from the Goo-net home page. That page only links the popular
+  makes (about 12-15). The full list (about 78 makes: Lexus, Land Rover, Porsche, Peugeot, Kia,
+  Hyundai, Tesla, BYD, ...) is only in the "Other Used Cars" block of Goo-net's catalog pages.
+
+WHAT CHANGED
+- A full run now reads the home page AND a catalog page, and also adds a built-in list of about
+  80 makes (the full Goo-net list checked on 5 Dec 2026, plus Hino, Mitsubishi Fuso, UD Trucks).
+- New setting "Extra makes" (Settings > What to scrape): one per line, as in /usedcars/MAKE/.
+  Only needed if a make is still missing.
+- Makes with no cars in stock right now (many rare ones) are skipped with a log line instead of
+  failing and retrying 4 times. They are checked again on the next round.
+
+WHAT TO DO
+1. Upload the zip ("Replace current with uploaded").
+2. Status & logs > "Run now (all targets)". The log shows "N makes queued (...)", and the
+   "Cars per make" table grows to every make that has stock.
