@@ -20,3 +20,5 @@
 /stock-fuel/hybrid/
 /vehicle/2016-honda-hr-v/
 /vehicle/2014-subaru-impreza-sports-1-6i-l-700100184930261204004/
+/best-honda-cars-for-sale-in-bahamas/
+/stock-steering/right/

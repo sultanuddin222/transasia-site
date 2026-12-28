@@ -2,7 +2,7 @@ name: Put SEO snippet on the site
 on:
   push:
     branches: [main]
-    paths: ['seo/ta-seo.php', 'seo/deploy.py', 'seo/deploy-mode.txt', '.github/workflows/seo-deploy.yml']
+    paths: ['seo/ta-seo.php', 'seo/deploy.py', 'seo/LIVE', '.github/workflows/seo-deploy.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,14 +17,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: php -l seo/ta-seo.php
-      - name: Save the snippet
-        run: python3 seo/deploy.py "$(cat seo/deploy-mode.txt)"
-      - name: Check every page
+      - name: Save as hidden preview and check every page
         run: |
-          case "$(cat seo/deploy-mode.txt)" in
-            preview) python3 seo/audit.py seo/pages.txt --preview ;;
-            live) sleep 10; python3 seo/audit.py seo/pages.txt --strict ;;
-          esac
+          python3 seo/deploy.py preview
+          python3 seo/audit.py seo/pages.txt --preview
+      - name: Put it live and check every page again
+        if: hashFiles('seo/LIVE') != ''
+        run: |
+          python3 seo/deploy.py live
+          sleep 8
+          python3 seo/audit.py seo/pages.txt --strict
       - name: Switch it off again if anything failed
         if: failure()
         run: python3 seo/deploy.py off

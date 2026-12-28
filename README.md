@@ -26,6 +26,7 @@ Every folder has a `HOW-TO-ADD.txt` with step-by-step install notes and `preview
 | `legal/` | Terms & Conditions and Privacy Policy | `ta-legal.php` | `[ta_terms]`, `[ta_privacy]`, `[ta_legal page="key"]` |
 | `blog/` | Blog archive, single post, latest posts row | `ta-blog.php` | `[ta_blog_archive]`, `[ta_blog_single]`, `[ta_blog_latest count="3"]` |
 | `uploads/hearth/` | Screenshots and reference images the client uploaded during the project (extension `.png` added) | | |
+| `seo/` | SEO for every page and car (titles, descriptions, main addresses, structured data, page text). Goes on the site from GitHub, see `HOW-TO-ADD.txt` | `ta-seo.php` | (none, works everywhere) |
 | `docs/` | `PROJECT-MEMORY.md` (all decisions and open questions, verbatim) and `MIGRATION-PROMPT.md` (prompt to continue the project in a new Claude project) | | |
 
 `homepage/ta-header.php` and `header-footer/ta-header.php` are the same file (the header with the car search).

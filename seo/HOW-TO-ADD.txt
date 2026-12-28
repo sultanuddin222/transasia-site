@@ -1,0 +1,11 @@
+TransAsia Autos: SEO snippet (ta-seo.php)
+
+You do not need to add this by hand. GitHub puts it on the site through the Code Snippets plugin:
+  1. A change to seo/ta-seo.php on main is saved first as a hidden preview (?ta_seo_preview=1).
+  2. Every page in seo/pages.txt is checked. If anything is wrong, the snippet is switched off.
+  3. While the file seo/LIVE exists, it then goes live and every page is checked again.
+
+To change a title or description: edit ta_seo_config() at the top of ta-seo.php.
+Text typed into the Yoast box of a page, category or car always wins over the snippet.
+To undo everything: Snippets > "TransAsia Autos: SEO snippet" > Deactivate.
+Needs the GitHub secrets TA_WP_USER and TA_WP_APP_PASSWORD.

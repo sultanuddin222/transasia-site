@@ -220,6 +220,12 @@ function ta_seo_page() {
 	} elseif ( is_category() ) {
 		$t   = get_queried_object();
 		$out = isset( $c['cats'][ $t->slug ] ) ? array_slice( $c['cats'][ $t->slug ], 0, 2 ) : null;
+	} elseif ( is_singular( 'post' ) ) {
+		$post = get_queried_object(); // Title stays as it is; only a missing description is filled in.
+		$text = trim( (string) $post->post_excerpt );
+		$text = '' !== $text ? $text : strip_shortcodes( preg_replace( '#<(script|style|h[1-6])\b.*?</\1>#is', ' ', $post->post_content ) );
+		$text = ta_seo_cut( html_entity_decode( preg_replace( '/<[^>]+>/', ' ', $text ), ENT_QUOTES, 'UTF-8' ), 155 );
+		return $out = $text ? array( '', $text ) : null;
 	} elseif ( is_singular( 'vehicle' ) ) {
 		$v     = ta_seo_car( get_queried_object_id() );
 		$bits  = array_filter( array( $v['title'], $v['km'], $v['price'] ) );
@@ -288,7 +294,7 @@ function ta_seo_own_text( $what ) {
 
 function ta_seo_title( $title ) {
 	$p = ta_seo_on() ? ta_seo_page() : null;
-	return $p && ! ta_seo_own_text( 'title' ) ? $p[0] : $title;
+	return $p && '' !== $p[0] && ! ta_seo_own_text( 'title' ) ? $p[0] : $title;
 }
 
 function ta_seo_desc( $desc ) {
@@ -353,10 +359,7 @@ add_action( 'wpseo_add_opengraph_images', function ( $images ) {
 	$url = '';
 	$car = 0;
 	if ( is_singular( 'vehicle' ) ) {
-		$car = has_post_thumbnail( get_queried_object_id() ) ? 0 : get_queried_object_id();
-		if ( ! $car ) {
-			return; // Yoast uses the main photo.
-		}
+		$car = get_queried_object_id();
 	} elseif ( is_post_type_archive( 'vehicle' ) || is_tax() ) {
 		global $wp_query;
 		$car = ! empty( $wp_query->posts[0]->ID ) ? (int) $wp_query->posts[0]->ID : 0;
@@ -450,7 +453,7 @@ function ta_seo_country_links() {
 	foreach ( array_keys( $c['cats'] ) as $slug ) {
 		$t = get_category_by_slug( $slug );
 		if ( $t && $t->count ) {
-			$out[] = '<a href="' . esc_url( get_category_link( $t ) ) . '">' . esc_html( $t->name ) . '</a>';
+			$out[] = '<a href="' . esc_url( get_category_link( $t ) ) . '">' . esc_html( ( 'bahamas' === $slug ? 'the ' : '' ) . $t->name ) . '</a>';
 		}
 	}
 	return $out;
@@ -469,7 +472,7 @@ function ta_seo_box( $h2, array $paras, array $links ) {
 	if ( $links ) {
 		$html .= '<p style="display:flex;flex-wrap:wrap;gap:8px 18px">' . implode( '', $links ) . '</p>';
 	}
-	return $html . '</section>';
+	return str_replace( '<a href=', '<a style="color:#1b2a6b;text-decoration:underline" href=', $html ) . '</section>';
 }
 
 /** Text for a make / model / fuel ... list. */
@@ -523,7 +526,7 @@ function ta_seo_car_box( $id ) {
 /** The importer's templates have no slot for text, so the finished page is adjusted before it is sent. */
 function ta_seo_filter_html( $html, $box, $h1, $intro ) {
 	if ( $h1 ) {
-		$new  = '<h1>' . esc_html( $h1 ) . '</h1>' . "\n\t\t\t\t<p>" . esc_html( $intro ) . '</p>';
+		$new  = '<h1>' . str_replace( 'for sale', '<span>for sale</span>', esc_html( $h1 ) ) . '</h1>' . "\n\t\t\t\t<p>" . esc_html( $intro ) . '</p>';
 		$html = preg_replace_callback( '#<h1>\s*Browse our range of\s*<span>Cars</span>\s*</h1>\s*<p>[^<]*</p>#i', function () use ( $new ) {
 			return $new;
 		}, $html, 1 ) ?? $html;
