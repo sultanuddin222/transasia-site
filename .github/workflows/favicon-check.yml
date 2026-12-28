@@ -1,0 +1,15 @@
+name: Check site icon
+on:
+  push:
+    branches: [main]
+    paths: ['favicon/check.py']
+permissions:
+  contents: read
+concurrency: favicon-check
+jobs:
+  icon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 favicon/check.py

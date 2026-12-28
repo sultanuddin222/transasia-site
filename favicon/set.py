@@ -36,5 +36,4 @@ for path in ("/", "/cars/", "/blogs/", "/contact-us/", f"/?icon-check={m['id']}"
     if "check" in path:
         for u in sorted(set(re.findall(r'href="([^"]+)"', " ".join(tags)))):
             print(get(u)[0], len(get(u)[1]), u)
-print("favicon.ico:", get(SITE + "/favicon.ico")[0])
 print("all pages show the icon:", ok)
