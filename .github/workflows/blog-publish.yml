@@ -1,0 +1,20 @@
+name: Publish approved blog posts
+on:
+  push:
+    branches: [main]
+    paths: ['blog/PUBLISH']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: blog-publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TA_WP_USER: ${{ secrets.TA_WP_USER }}
+      TA_WP_APP_PASSWORD: ${{ secrets.TA_WP_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq fonts-inter && pip install -q pillow && ls /usr/share/fonts/opentype/inter | head -3
+      - run: python3 blog/tools/publish.py

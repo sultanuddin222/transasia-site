@@ -1,5 +1,5 @@
-"""Read-only: lists the blog posts, the makes/models in stock and free-licence car photos. Uses public data only."""
-import html, json, re, urllib.error, urllib.parse, urllib.request
+"""Read-only: lists the blog posts, and the makes/models in stock. Uses public data only."""
+import html, json, re, urllib.error, urllib.request
 
 WP = "https://transasiaautos.com/wp-json/wp/v2/"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; TransAsiaBlog/1.0)"}
@@ -38,8 +38,3 @@ for p in every("posts?_fields=id,slug,date,title,content,featured_media,categori
 terms = every("vehicle_make?_fields=id,name,slug,count,parent,link")
 for t in sorted(terms, key=lambda t: -t["count"])[:150]:
     print("TERM", t["name"], t["slug"], t["count"], "model" if t["parent"] else "MAKE")
-for q in ("toyota corolla axio", "toyota corolla fielder", "honda fit", "used car lot", "car carrier ship", "toyota vitz"):
-    d, _ = get("https://api.openverse.org/v1/images/?" + urllib.parse.urlencode({"q": q, "license": "cc0,by,by-sa,pdm", "size": "large", "page_size": 8}))
-    print("PHOTO", q, d.get("result_count", d))
-    for r in d.get("results", []):
-        print("   ", r["license"], r["source"], r.get("width"), r.get("height"), r["title"], r["foreign_landing_url"])
