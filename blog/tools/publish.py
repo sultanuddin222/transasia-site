@@ -1,5 +1,5 @@
 """Publishes the approved posts listed in blog/PUBLISH (one folder name of blog/posts per line).
-Uploads the photos, draws the main image, saves the post as a draft, checks it, and only then puts it live.
+Uploads the photos, draws the main image, saves the post as a draft, checks it, and only then puts it live. A post.json with a "date" is dated (past) or scheduled ("status": "future").
 Running it again updates the same post (found by its address) and reuses its images. Prints no secrets."""
 import base64, html, io, json, os, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
 from PIL import Image, ImageOps
@@ -77,6 +77,8 @@ def publish(folder):
     assert "[[" not in body
     cat = wp("GET", f"categories?slug={p['category']}&_fields=id")[0]["id"]
     data = {"title": p["title"], "slug": slug, "content": body, "excerpt": p["excerpt"], "categories": [cat], "featured_media": main["id"]}
+    if p.get("date"):
+        data["date"] = p["date"]
     old = wp("GET", f"posts?slug={slug}&status=publish,draft,future&_fields=id,status")
     if old:
         r = wp("POST", f"posts/{old[0]['id']}", data)
@@ -86,9 +88,14 @@ def publish(folder):
     print("saved", r["id"], r["status"], "words", words, "images", r["content"]["rendered"].count("<img"), "main image", r["featured_media"], main["source_url"])
     if words < 1200 or r["featured_media"] != main["id"] or r["slug"] != slug:
         sys.exit("The draft did not pass the checks; it was not published.")
-    if p["status"] == "publish" and r["status"] != "publish":
-        r = wp("POST", f"posts/{r['id']}", {"status": "publish"})
-    print("status", r["status"], r["link"])
+    if r["status"] not in ("publish", p["status"]):
+        r = wp("POST", f"posts/{r['id']}", {"status": p["status"], **({"date": p["date"]} if p.get("date") else {})})
+    print("status", r["status"], "date", r["date"], r["link"])
+    for u in dict.fromkeys(re.findall(r'href="(' + re.escape(SITE) + r'/[^"]*)"', body)):
+        try:
+            fetch(u)
+        except urllib.error.HTTPError as e:
+            print("BROKEN LINK", e.code, u)
     if r["status"] != "publish":
         return
     time.sleep(8)
@@ -99,10 +106,22 @@ def publish(folder):
     print("live address:", tag(r'<link rel="canonical" href="([^"]*)'))
     print("preview image:", tag(r'<meta property="og:image" content="([^"]*)'))
     print("noindex:", bool(re.search(r'<meta name=.robots.[^>]*noindex', page)), "headings h1:", len(re.findall(r"<h1", page)))
-    for u in dict.fromkeys(re.findall(r'<img[^>]+src="([^"]+-(?:cover|port|car)[^"]*\.jpg)', page)):
+    for u in dict.fromkeys(re.findall(r'<img[^>]+src="([^"]+/' + slug + r'-[^"]*\.jpg)', page)):
         im = Image.open(io.BytesIO(fetch(u)))
         print("image ok", im.size, u)
 
 
-for line in pathlib.Path("blog/PUBLISH").read_text().split():
-    publish(line)
+def run(folder):
+    """Publishes one post; one that fails does not stop the others."""
+    try:
+        publish(folder)
+        return True
+    except (SystemExit, Exception) as e:
+        print("FAILED", folder, repr(e))
+        return False
+
+
+folders = pathlib.Path("blog/PUBLISH").read_text().split()
+bad = [f for f in folders if not run(f)]
+print("done", len(folders) - len(bad), "of", len(folders), "failed:", bad)
+sys.exit(1 if bad else 0)
