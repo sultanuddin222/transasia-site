@@ -1,0 +1,18 @@
+name: Set site icon
+on:
+  push:
+    branches: [main]
+    paths: ['favicon/trans-asia-icon.png']
+permissions:
+  contents: read
+concurrency: favicon
+jobs:
+  icon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TA_WP_USER: ${{ secrets.TA_WP_USER }}
+      TA_WP_APP_PASSWORD: ${{ secrets.TA_WP_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 favicon/set.py
