@@ -1,0 +1,15 @@
+name: Site icon check (read only)
+on:
+  push:
+    branches: [main]
+    paths: ['seo/icon-check.py', '.github/workflows/icon-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 seo/icon-check.py
