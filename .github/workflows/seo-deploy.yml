@@ -1,0 +1,30 @@
+name: Put SEO snippet on the site
+on:
+  push:
+    branches: [main]
+    paths: ['seo/ta-seo.php', 'seo/deploy.py', 'seo/deploy-mode.txt', '.github/workflows/seo-deploy.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: seo-deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TA_WP_USER: ${{ secrets.TA_WP_USER }}
+      TA_WP_APP_PASSWORD: ${{ secrets.TA_WP_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: php -l seo/ta-seo.php
+      - name: Save the snippet
+        run: python3 seo/deploy.py "$(cat seo/deploy-mode.txt)"
+      - name: Check every page
+        run: |
+          case "$(cat seo/deploy-mode.txt)" in
+            preview) python3 seo/audit.py seo/pages.txt --preview ;;
+            live) sleep 10; python3 seo/audit.py seo/pages.txt --strict ;;
+          esac
+      - name: Switch it off again if anything failed
+        if: failure()
+        run: python3 seo/deploy.py off

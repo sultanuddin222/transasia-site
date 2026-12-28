@@ -2,7 +2,7 @@ name: SEO audit (read only)
 on:
   push:
     branches: [main]
-    paths: ['seo/audit.py', 'seo/pages.txt', '.github/workflows/seo-audit.yml']
+    paths: ['seo/pages.txt', '.github/workflows/seo-audit.yml']
   workflow_dispatch:
 permissions:
   contents: read

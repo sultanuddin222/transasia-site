@@ -1,6 +1,10 @@
 """Read-only SEO check of the live site. Prints one JSON line per page."""
 import json, re, sys, time, html, urllib.request, urllib.error
 
+from concurrent.futures import ThreadPoolExecutor
+
+PREVIEW = False
+EXPECT_404 = {"/refund-policy/"}
 BASE = "https://transasiaautos.com"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; TransAsiaSEOCheck/1.0)"}
 
@@ -47,7 +51,10 @@ def meta(doc, key):
 
 
 def check(path):
-    status, head, doc, secs = get(BASE + path)
+    url = BASE + path
+    if PREVIEW:
+        url += ("&" if "?" in path else "?") + "ta_seo_preview=1"
+    status, head, doc, secs = get(url)
     r = {"path": path, "status": status, "secs": secs}
     low = {k.lower(): v for k, v in head.items()}
     if "location" in low:
@@ -72,14 +79,56 @@ def check(path):
     imgs = re.findall(r"<img\b[^>]*>", doc, re.I)
     r["imgs"] = len(imgs)
     r["imgs_no_alt"] = sum(1 for i in imgs if not re.search(r"\balt=[\"'][^\"']+", i, re.I))
-    r["ta_seo"] = "ta-seo" in doc
+    r["ta_seo"] = 'content="ta-seo ' in doc
+    m = re.search(r'<section class="ta-seo.*?</section>', doc, re.S)
+    r["text"] = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m.group(0)))).strip() if m else ""
+    r["php_error"] = bool(re.search(r"(Fatal error|Warning|Notice|Deprecated)</b>:|critical error on this website", doc))
     return r
 
 
-paths = [l.strip() for l in open(sys.argv[1]) if l.strip() and not l.startswith("#")]
-for p in paths:
+def problems(r):
+    """What must be right on every page once the snippet is on."""
+    if r["path"] in EXPECT_404 or "location" in r:
+        return []
+    out = []
+    if r.get("status") != 200:
+        return ["status %s" % r.get("status", r.get("error"))]
+    if not r["ta_seo"]:
+        out.append("snippet not active")
+    if r["php_error"]:
+        out.append("PHP error on page")
+    if len(r["title"]) != 1 or "Archive" in r["title"][0] or "Homepage" in r["title"][0]:
+        out.append("title")
+    if len(r["h1"]) != 1:
+        out.append("h1 count %d" % len(r["h1"]))
+    if any("/stock/" in c for c in r["canonical"]):
+        out.append("canonical")
+    if "INVALID JSON" in r["jsonld"] or not r["jsonld"]:
+        out.append("structured data")
+    if r["path"] == "/sample-page/":
+        return out if "noindex" in "".join(r["robots"]) else out + ["should be noindex"]
+    if len(r["desc"]) != 1:
+        out.append("description")
+    return out
+
+
+def run(p):
     try:
-        print(json.dumps(check(p), ensure_ascii=False), flush=True)
+        return check(p)
     except Exception as e:  # keep going, report the failure
-        print(json.dumps({"path": p, "error": repr(e)}), flush=True)
-    time.sleep(2)
+        return {"path": p, "error": repr(e)}
+
+
+if __name__ == "__main__":
+    PREVIEW = "--preview" in sys.argv
+    STRICT = PREVIEW or "--strict" in sys.argv
+    paths = [l.strip() for l in open(sys.argv[1]) if l.strip() and not l.startswith("#")]
+    bad = 0
+    with ThreadPoolExecutor(3) as ex:  # gentle on the server
+        for r in ex.map(run, paths):
+            if STRICT:
+                r["problems"] = problems(r)
+                bad += bool(r["problems"])
+            print(json.dumps(r, ensure_ascii=False), flush=True)
+    print("PAGES WITH PROBLEMS:", bad)
+    sys.exit(1 if bad else 0)
