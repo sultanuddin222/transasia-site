@@ -19,7 +19,7 @@ if ( ! function_exists( 'ta_seo_config' ) ) :
 function ta_seo_config() {
 	return array(
 		'live'     => false,  // false = only visible with ?ta_seo_preview=1 at the end of an address.
-		'version'  => '1.0.0',
+		'version'  => '1.0.1',
 		'brand'    => 'Trans Asia Autos',
 		'stock'    => 'cars', // address of the stock list
 		'phone'    => '+6592357667',
