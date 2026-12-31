@@ -35,7 +35,7 @@ def check(p):
 
 
 posts = [json.loads(f.read_text()) for f in pathlib.Path("blog/posts").glob("*/post.json")]
-posts = sorted((p for p in posts if p["status"] == "publish"), key=lambda p: p.get("date", ""))
+posts = sorted((p for p in posts if p["status"] in ("publish", "future")), key=lambda p: p.get("date", ""))
 urls = {}
 with ThreadPoolExecutor(4) as pool:
     for p, code, bad, links, pics in pool.map(check, posts):
