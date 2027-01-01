@@ -84,6 +84,8 @@ def update(slug):
         img = wp("POST", "media", raw=out.getvalue(), name=name + ".jpg")
     alt = m["title"] + ", with Trans Asia Autos contact details"
     wp("POST", f"media/{img['id']}", {"alt_text": alt, "caption": credit, "title": alt})
+    # two saves: Yoast only picks up the new preview image on the save after the one that sets it
+    wp("POST", f"posts/{m['id']}", {"featured_media": img["id"]})
     r = wp("POST", f"posts/{m['id']}", {"content": full, "featured_media": img["id"]})
     assert r["date"] == live["date"] and r["slug"] == slug and r["status"] == "publish" and r["featured_media"] == img["id"]
     time.sleep(4)
