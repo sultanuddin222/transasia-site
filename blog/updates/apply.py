@@ -15,6 +15,7 @@ META = {m["slug"]: {**m, "n": n} for n, m in json.loads((HERE / "meta.json").rea
 PHOTO = {l.split("|")[0]: l.split("|") for l in (HERE / "photos.txt").read_text().splitlines() if l}
 FIXES = json.loads((HERE / "fixes.json").read_text())
 linked = {}
+TAX = {"70000", "800000", "6000", "6500", "13500", "14500", "7800", "8450", "22950"}  # official limits and GRA excise amounts
 
 
 def wp(method, path, data=None, raw=None, name=None):
@@ -93,6 +94,9 @@ def update(slug):
     heads = [re.sub(r"<[^>]+>", "", x) for x in re.findall(r"<h2>(.*?)</h2>", (HERE / "posts" / (slug + ".html")).read_text())]
     plain = html.unescape(page)
     bad = [f"missing {v}" for v in (m.get("new", {}).get("title"), *m.get("new", {}).get("meta", {}).values()) if v and v not in plain]
+    # no car prices in posts: only official tax amounts may stay
+    plain_post = html.unescape(re.sub(r"<[^>]+>", " ", r["content"]["rendered"]))
+    bad += ["price " + x for x in re.findall(r"(?:\$|BBD|BDS|GYD|USD) ?[\d,]*\d", plain_post) if re.sub(r"\D", "", x) not in TAX]
     if f"Updated on {DATE}" not in page: bad.append("no updated line")
     if name not in "".join(re.findall(r'og:image" content="([^"]*)', page)): bad.append("preview image")
     if len(re.findall(r"<h1", page)) != 1: bad.append("h1")
