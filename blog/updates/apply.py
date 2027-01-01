@@ -1,6 +1,6 @@
 """Updates the older posts listed in blog/updates/APPLY (one slug per line), one at a time.
 Each post = its saved old text (blog/updates/backup) + the new sections (blog/updates/posts) + an "Updated on" line + a new main image.
-Address, title, publish date and search settings stay the same. Old images stay in the media library.
+Address and publish date stay the same; title and search texts too, unless meta.json has "new" for the post. Old images stay in the media library.
 Slugs listed in blog/updates/RESTORE go back to the saved text and image instead. Prints no secrets."""
 import base64, html, io, json, os, pathlib, re, sys, time, urllib.error, urllib.request
 from PIL import Image, ImageOps
@@ -71,7 +71,7 @@ def update(slug):
     assert now == norm(b["content"]) or "Updated on " in now[:200], "the live text was edited after the backup"
     full, credit, added = text(slug, b["content"], p)
     assert added >= 1200, f"only {added} new words"
-    name = slug + "-cover-2027"
+    name = slug + m.get("cover", "-cover-2027")
     old = wp("GET", f"media?slug={name}&_fields=id,slug,source_url")
     if old:
         img = old[0]
@@ -86,13 +86,13 @@ def update(slug):
     wp("POST", f"media/{img['id']}", {"alt_text": alt, "caption": credit, "title": alt})
     # two saves: Yoast only picks up the new preview image on the save after the one that sets it
     wp("POST", f"posts/{m['id']}", {"featured_media": img["id"]})
-    r = wp("POST", f"posts/{m['id']}", {"content": full, "featured_media": img["id"]})
+    r = wp("POST", f"posts/{m['id']}", {"content": full, "featured_media": img["id"], **m.get("new", {})})
     assert r["date"] == live["date"] and r["slug"] == slug and r["status"] == "publish" and r["featured_media"] == img["id"]
     time.sleep(4)
     page = fetch(f"{SITE}/{slug}/").decode("utf8", "replace")
     heads = [re.sub(r"<[^>]+>", "", x) for x in re.findall(r"<h2>(.*?)</h2>", (HERE / "posts" / (slug + ".html")).read_text())]
     plain = html.unescape(page)
-    bad = []
+    bad = [f"missing {v}" for v in (m.get("new", {}).get("title"), *m.get("new", {}).get("meta", {}).values()) if v and v not in plain]
     if f"Updated on {DATE}" not in page: bad.append("no updated line")
     if name not in "".join(re.findall(r'og:image" content="([^"]*)', page)): bad.append("preview image")
     if len(re.findall(r"<h1", page)) != 1: bad.append("h1")
@@ -113,7 +113,7 @@ def update(slug):
 
 def restore(slug):
     b = json.loads((HERE / "backup" / (slug + ".json")).read_text())
-    wp("POST", f"posts/{b['id']}", {"content": b["content"], "featured_media": b["featured_media"]})
+    wp("POST", f"posts/{b['id']}", {"content": b["content"], "featured_media": b["featured_media"], "title": b["title"], "meta": {k: b["meta"][k] for k in ("_yoast_wpseo_title", "_yoast_wpseo_metadesc")}})
     print("RESTORED", slug)
     return True
 
