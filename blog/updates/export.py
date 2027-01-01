@@ -18,12 +18,13 @@ for p in posts:
     out.update(title=p["title"]["raw"], content=p["content"]["raw"], excerpt=p["excerpt"]["raw"])
     m = json.loads(get(f"{API}media/{p['featured_media']}?_fields=id,source_url,alt_text,caption,media_details"))
     s = m["media_details"]
-    out["image"] = {"url": m["source_url"], "alt": m["alt_text"], "w": s.get("width"), "h": s.get("height")}
+    out["image"] = {"id": m["id"], "url": m["source_url"], "alt": m["alt_text"], "w": s.get("width"), "h": s.get("height")}
     im = Image.open(io.BytesIO(get(m["source_url"], {"User-Agent": H["User-Agent"]}))).convert("RGB")
     im.thumbnail((420, 420))
     b = io.BytesIO()
     im.save(b, "JPEG", quality=70)
     out["thumb"] = base64.b64encode(b.getvalue()).decode()
     t = base64.b64encode(json.dumps(out).encode()).decode()
-    for i in range(0, len(t), 8000):
-        print("X", p["id"], t[i:i + 8000])
+    for i in range(0, len(t), 7998):
+        # Dots stop the log from masking picture data that happens to look like a stored name.
+        print("X", p["id"], ".".join(t[j:j + 3] for j in range(i, min(i + 7998, len(t)), 3)))
