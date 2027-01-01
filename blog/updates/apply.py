@@ -130,8 +130,8 @@ def main():
                 ok = False
             if not ok:
                 bad.append(s)
-                if len(bad) >= 2:
-                    sys.exit(f"Stopped after two problems: {bad}")
+                if bad:
+                    sys.exit(f"Stopped at the first problem: {bad}")
             time.sleep(3)
     print("finished, problems:", bad)
     sys.exit(1 if bad else 0)
