@@ -2,8 +2,7 @@
 import base64, io, json, pathlib, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
-sys.path.insert(0, "blog/tools")
-from cover import cover
+from cover_u import cover
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; TransAsiaDeploy/1.0)"}
 HERE = pathlib.Path("blog/updates")

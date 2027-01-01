@@ -4,7 +4,11 @@
   "slug": "best-used-car-dealers-in-bahamas-complete-buying-guide",
   "title": "Best Used Car Dealers in Bahamas: Complete Buying Guide",
   "kicker": "Dealer guide",
-  "old_image": 34070
+  "old_image": 34070,
+  "focus": [
+   0.5,
+   0.5
+  ]
  },
  "02": {
   "id": 34068,
@@ -25,7 +29,11 @@
   "slug": "best-honda-cars-for-sale-in-bahamas",
   "title": "Best Honda Cars for Sale in Bahamas",
   "kicker": "Honda guide",
-  "old_image": 34077
+  "old_image": 34077,
+  "focus": [
+   0.5,
+   0.5
+  ]
  },
  "05": {
   "id": 34080,
@@ -39,7 +47,11 @@
   "slug": "toyota-used-cars-for-sale-in-bahamas-best-deals",
   "title": "Toyota Used Cars for Sale in Bahamas: Best Deals",
   "kicker": "Toyota deals",
-  "old_image": 34084
+  "old_image": 34084,
+  "focus": [
+   0.42,
+   0.5
+  ]
  },
  "07": {
   "id": 34086,
@@ -74,7 +86,11 @@
   "slug": "car-cars-for-sale-in-bahamas-find-the-best-deals",
   "title": "Car Cars for Sale in Bahamas: Find the Best Deals",
   "kicker": "Car deals",
-  "old_image": 34107
+  "old_image": 34107,
+  "focus": [
+   0.35,
+   0.5
+  ]
  },
  "12": {
   "id": 34109,
@@ -179,14 +195,22 @@
   "slug": "cheap-second-hand-cars-for-sale-in-bahamas",
   "title": "Cheap Second Hand Cars for Sale in Bahamas",
   "kicker": "Second hand cars",
-  "old_image": 34172
+  "old_image": 34172,
+  "focus": [
+   0.45,
+   0.5
+  ]
  },
  "27": {
   "id": 34174,
   "slug": "cheap-second-hand-cars-for-sale-in-barbados",
   "title": "Cheap Second Hand Cars for Sale in Barbados",
   "kicker": "Second hand cars",
-  "old_image": 34175
+  "old_image": 34175,
+  "focus": [
+   0.45,
+   0.5
+  ]
  },
  "28": {
   "id": 34177,
@@ -207,6 +231,10 @@
   "slug": "browse-used-cars-inventory-in-barbados",
   "title": "Browse Used Cars Inventory in Barbados",
   "kicker": "Car inventory",
-  "old_image": 34186
+  "old_image": 34186,
+  "focus": [
+   0.4,
+   0.5
+  ]
  }
 }
