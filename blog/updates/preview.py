@@ -15,6 +15,7 @@ def get(u):
 
 
 logo = Image.open(io.BytesIO(get("https://transasiaautos.com/wp-content/uploads/2026/12/small-logo.png")))
+logo.load()
 rows = [l.split("|") for l in (HERE / "photos.txt").read_text().splitlines() if l]
 
 
