@@ -1,0 +1,16 @@
+name: Blog updates - preview new main images (read only)
+on:
+  push:
+    branches: [main]
+    paths: ['blog/updates/photos.txt', 'blog/updates/preview.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq fonts-inter >/dev/null && pip install -q pillow
+      - run: python3 blog/updates/preview.py
