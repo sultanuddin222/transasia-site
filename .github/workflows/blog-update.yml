@@ -1,0 +1,20 @@
+name: Update older blog posts
+on:
+  push:
+    branches: [main]
+    paths: ['blog/updates/APPLY', 'blog/updates/RESTORE']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: blog-publish
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TA_WP_USER: ${{ secrets.TA_WP_USER }}
+      TA_WP_APP_PASSWORD: ${{ secrets.TA_WP_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq fonts-inter >/dev/null && pip install -q pillow
+      - run: python3 blog/updates/apply.py
