@@ -97,6 +97,7 @@ def update(slug):
     # no car prices in posts: only official tax amounts may stay
     plain_post = html.unescape(re.sub(r"<[^>]+>", " ", r["content"]["rendered"]))
     bad += ["price " + x for x in re.findall(r"(?:\$|BBD|BDS|GYD|USD) ?[\d,]*\d", plain_post) if re.sub(r"\D", "", x) not in TAX]
+    if "Contact for Price" not in page: bad.append("no Contact for Price")
     if f"Updated on {DATE}" not in page: bad.append("no updated line")
     if name not in "".join(re.findall(r'og:image" content="([^"]*)', page)): bad.append("preview image")
     if len(re.findall(r"<h1", page)) != 1: bad.append("h1")
