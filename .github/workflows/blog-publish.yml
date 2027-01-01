@@ -10,7 +10,7 @@ concurrency: blog-publish
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 50
     env:
       TA_WP_USER: ${{ secrets.TA_WP_USER }}
       TA_WP_APP_PASSWORD: ${{ secrets.TA_WP_APP_PASSWORD }}
