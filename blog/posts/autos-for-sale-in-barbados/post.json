@@ -1,0 +1,32 @@
+{
+ "title": "Auto's for Sale in Barbados",
+ "slug": "autos-for-sale-in-barbados",
+ "category": "barbados",
+ "date": "2027-01-18T10:00:00",
+ "status": "future",
+ "excerpt": "Auto's for sale in Barbados compared by size: which cars fit narrow lanes and small driveways, what eligible imports cost and how to measure first.",
+ "kicker": "Size and style guide",
+ "cover_alt": "Auto's for Sale in Barbados, with Trans Asia Autos contact details",
+ "photos": {
+  "cover": {
+   "src": "https://images.unsplash.com/photo-1728890784080-8062408db2f0",
+   "id": "sRKs6so2Oco",
+   "by": "MAK invo",
+   "user": "mkinvo"
+  },
+  "small": {
+   "src": "https://images.unsplash.com/photo-1785900103411-b846f4a7d65e",
+   "id": "dQiQlArXn-o",
+   "by": "Zion C",
+   "user": "jcs_chen",
+   "alt": "Small silver crossover parked in a sunny outdoor lot"
+  },
+  "family": {
+   "src": "https://images.unsplash.com/photo-1648902180388-e52c0fdebcd4",
+   "id": "JecPcORtcfw",
+   "by": "Caden Bern",
+   "user": "bernphotos",
+   "alt": "Grey family people carrier on a driveway"
+  }
+ }
+}

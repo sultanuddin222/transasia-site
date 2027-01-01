@@ -58,7 +58,7 @@ def cover(photo, logo, title, kicker, out, focus=(0.5, 0.5)):
     while True:
         f = font("Inter-ExtraBold", size)
         lines = wrap(d, title, f, 730)
-        if len(lines) <= 4 and all(d.textlength(t, font=f) <= 730 for t in lines):
+        if len(lines) <= 4 and 346 + len(lines) * int(size * 1.16) <= 645 and all(d.textlength(t, font=f) <= 730 for t in lines):
             break
         size -= 2
     y = 346

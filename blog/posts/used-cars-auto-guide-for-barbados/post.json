@@ -1,0 +1,32 @@
+{
+ "title": "Used Cars Auto Guide for Barbados",
+ "slug": "used-cars-auto-guide-for-barbados",
+ "category": "barbados",
+ "date": "2027-01-23T10:00:00",
+ "status": "future",
+ "excerpt": "A used cars auto guide for Barbados: the import licence, the four-year rule, ordering, clearance, registration and your first year of ownership.",
+ "kicker": "From licence to plates",
+ "cover_alt": "Used Cars Auto Guide for Barbados, with Trans Asia Autos contact details",
+ "photos": {
+  "cover": {
+   "src": "https://images.unsplash.com/photo-1798345057312-37672e75f606",
+   "id": "EBAD3EXP9Gs",
+   "by": "Duc Van",
+   "user": "duke91"
+  },
+  "form": {
+   "src": "https://images.unsplash.com/photo-1627518788331-b3b7fdaa382f",
+   "id": "wB9iWZKwljw",
+   "by": "Signature Pro",
+   "user": "signaturepro",
+   "alt": "Hand signing a form on a wooden table"
+  },
+  "coast": {
+   "src": "https://images.unsplash.com/photo-1623869675781-80aa31012a5a",
+   "id": "73XAgT8DOpo",
+   "by": "Bestami Sarıkaya",
+   "user": "bbestamis",
+   "alt": "White sedan parked beside the sea"
+  }
+ }
+}

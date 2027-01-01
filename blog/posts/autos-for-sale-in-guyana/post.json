@@ -1,0 +1,32 @@
+{
+ "title": "Auto's for Sale in Guyana",
+ "slug": "autos-for-sale-in-guyana",
+ "category": "guyana",
+ "date": "2027-01-25T10:00:00",
+ "status": "future",
+ "excerpt": "Auto's for sale in Guyana by type: cars, wagons, SUVs, vans and pickups, with the tax group for each and real prices from Japan to compare.",
+ "kicker": "Types and tax",
+ "cover_alt": "Auto's for Sale in Guyana, with Trans Asia Autos contact details",
+ "photos": {
+  "cover": {
+   "src": "https://images.unsplash.com/photo-1706509240407-7f3aa19ae740",
+   "id": "-PMNMWIYIF0",
+   "by": "Gino Marcelo Hernandez Sanchez",
+   "user": "marcelosanchez"
+  },
+  "pickup": {
+   "src": "https://images.unsplash.com/photo-1583485072408-09882029ad43",
+   "id": "EXYCMjYHpsU",
+   "by": "Joshua van der Schyff",
+   "user": "pixie_wee",
+   "alt": "White double cab pickup parked on dry ground"
+  },
+  "vans": {
+   "src": "https://images.unsplash.com/photo-1685533273201-fed158ade3b5",
+   "id": "f5jF4T4y30Q",
+   "by": "Sebastian Herrmann",
+   "user": "herrherrmann",
+   "alt": "Vans and small cars in a car park in Japan"
+  }
+ }
+}

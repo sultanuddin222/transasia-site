@@ -1,0 +1,32 @@
+{
+ "title": "Used Cars Auto Guide for Guyana",
+ "slug": "used-cars-auto-guide-for-guyana",
+ "category": "guyana",
+ "date": "2027-01-30T10:00:00",
+ "status": "future",
+ "excerpt": "A used cars auto guide for Guyana: engine and age tax, the AutoTerminal Japan certificate, clearance, registration and a first-year service plan.",
+ "kicker": "Buy, import, register",
+ "cover_alt": "Used Cars Auto Guide for Guyana, with Trans Asia Autos contact details",
+ "photos": {
+  "cover": {
+   "src": "https://images.unsplash.com/photo-1774199102899-db6a49abb42b",
+   "id": "T2zsJgHKW3U",
+   "by": "Wolfgang Weiser",
+   "user": "hamburgmeinefreundin"
+  },
+  "tyre": {
+   "src": "https://images.unsplash.com/photo-1753030148904-16130157a3e5",
+   "id": "CTwQiFlpgrM",
+   "by": "Rob Wingate",
+   "user": "robwingate",
+   "alt": "Close view of the tread on a tyre"
+  },
+  "drive": {
+   "src": "https://images.unsplash.com/photo-1623869675781-80aa31012a5a",
+   "id": "73XAgT8DOpo",
+   "by": "Bestami Sarıkaya",
+   "user": "bbestamis",
+   "alt": "White sedan on an asphalt road near the water"
+  }
+ }
+}

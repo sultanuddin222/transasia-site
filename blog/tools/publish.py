@@ -63,7 +63,7 @@ def publish(folder):
     def draw():
         out = io.BytesIO()
         out.name = "cover.jpg"
-        cover(photo(ph["cover"], 2000), Image.open(io.BytesIO(fetch(SITE + "/wp-content/uploads/2026/12/small-logo.png"))), p["title"], p["kicker"], out)
+        cover(photo(ph["cover"], 2000), Image.open(io.BytesIO(fetch(SITE + "/wp-content/uploads/2026/12/small-logo.png"))), p["title"], p["kicker"], out, tuple(ph["cover"].get("focus", (0.5, 0.5))))
         return out.getvalue()
 
     main = image(slug + "-cover", draw, p["cover_alt"], credit(ph["cover"]))
@@ -75,7 +75,8 @@ def publish(folder):
         body = body.replace(f"[[photo:{key}]]", fig)
     body += f'<p><small>Main image: {credit(ph["cover"])}</small></p>\n'
     assert "[[" not in body
-    cat = wp("GET", f"categories?slug={p['category']}&_fields=id")[0]["id"]
+    found = wp("GET", f"categories?slug={p['category']}&_fields=id")
+    cat = (found[0] if found else wp("POST", "categories", {"name": p["category"].replace("-", " ").title(), "slug": p["category"]}))["id"]
     data = {"title": p["title"], "slug": slug, "content": body, "excerpt": p["excerpt"], "categories": [cat], "featured_media": main["id"]}
     if p.get("date"):
         data["date"] = p["date"]
