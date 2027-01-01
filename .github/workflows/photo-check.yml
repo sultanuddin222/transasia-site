@@ -2,7 +2,7 @@ name: Photo contact sheet (temporary)
 on:
   push:
     branches: [photo-check]
-    paths: ['cand.txt']
+    paths: ['covers.json']
 permissions:
   contents: write
 jobs:
@@ -11,5 +11,5 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q pillow && python3 sheet.py
-      - run: git config user.name bot && git config user.email bot@users.noreply.github.com && git add sheet*.jpg && git commit -qm sheets && git push -q
+      - run: sudo apt-get update -q && sudo apt-get install -yq fonts-inter && pip install -q pillow && python3 sheet.py
+      - run: git config user.name bot && git config user.email bot@users.noreply.github.com && git add cov*.jpg && git commit -qm sheets && git push -q

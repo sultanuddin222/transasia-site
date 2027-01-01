@@ -1,18 +1,17 @@
-import io,urllib.request
+import io,json,urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from PIL import Image,ImageDraw,ImageFont
-L=[l.strip().split("|")[:2] for l in open("cand.txt") if l.strip()]
-def g(x):
-    try:
-        r=urllib.request.Request("https://images.unsplash.com/photo-"+x[1]+"?fm=jpg&q=70&w=380&h=240&fit=crop",headers={"User-Agent":"Mozilla/5.0"})
-        return Image.open(io.BytesIO(urllib.request.urlopen(r,timeout=40).read())).convert("RGB")
-    except Exception as e: print(x,e)
-with ThreadPoolExecutor(8) as ex: I=list(ex.map(g,L))
-F=ImageFont.load_default(20)
-for s in range(0,len(L),25):
-    S=Image.new("RGB",(1900,1330),"white"); d=ImageDraw.Draw(S)
-    for k,(x,im) in enumerate(zip(L[s:s+25],I[s:s+25])):
-        X,Y=k%5*380,k//5*266
-        if im: S.paste(im,(X,Y))
-        d.text((X+4,Y+241),x[0],"black",font=F)
-    S.save(f"sheet{s//25}.jpg",quality=72)
+from PIL import Image
+from cover import cover
+def g(u): return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=60).read()
+logo=Image.open(io.BytesIO(g("https://transasiaautos.com/wp-content/uploads/2026/12/small-logo.png")))
+def m(j):
+    p=Image.open(io.BytesIO(g(j["c"]["src"]+"?fm=jpg&q=85&w=2000&fit=max")))
+    o=io.BytesIO(); o.name="c.jpg"
+    cover(p,logo,j["t"],j["k"],o,tuple(j["c"].get("focus",(.5,.5))))
+    return Image.open(o).convert("RGB").resize((480,300))
+L=json.load(open("covers.json"))
+with ThreadPoolExecutor(6) as ex: I=list(ex.map(m,L))
+for s in range(0,30,15):
+    S=Image.new("RGB",(1440,1500),"white")
+    for k,im in enumerate(I[s:s+15]): S.paste(im,(k%3*480,k//3*300))
+    S.save(f"cov{s//15}.jpg",quality=80)
