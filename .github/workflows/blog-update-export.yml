@@ -1,0 +1,18 @@
+name: Blog updates - export old posts (read only)
+on:
+  push:
+    branches: [main]
+    paths: ['blog/updates/export.py', '.github/workflows/blog-update-export.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TA_WP_USER: ${{ secrets.TA_WP_USER }}
+      TA_WP_APP_PASSWORD: ${{ secrets.TA_WP_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow && python3 blog/updates/export.py
