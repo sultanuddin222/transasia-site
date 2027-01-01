@@ -1,0 +1,24 @@
+name: Stock - put Contact for Price on the site
+on:
+  push:
+    branches: [main]
+    paths: ['stock/ta-contact-price.php', 'stock/deploy.py', 'stock/check.py', '.github/workflows/stock-contact-price.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: stock-contact-price
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TA_WP_USER: ${{ secrets.TA_WP_USER }}
+      TA_WP_APP_PASSWORD: ${{ secrets.TA_WP_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: php -l stock/ta-contact-price.php
+      - run: python3 stock/deploy.py live
+      - run: python3 stock/check.py
+      - name: Switch it off again if anything failed
+        if: failure()
+        run: python3 stock/deploy.py off
