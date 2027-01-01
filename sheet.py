@@ -11,7 +11,7 @@ def m(j):
     return Image.open(o).convert("RGB").resize((480,300))
 L=json.load(open("covers.json"))
 with ThreadPoolExecutor(6) as ex: I=list(ex.map(m,L))
-for s in range(0,30,15):
-    S=Image.new("RGB",(1440,1500),"white")
+for s in range(0,6,15):
+    S=Image.new("RGB",(1440,600),"white")
     for k,im in enumerate(I[s:s+15]): S.paste(im,(k%3*480,k//3*300))
     S.save(f"cov{s//15}.jpg",quality=80)
